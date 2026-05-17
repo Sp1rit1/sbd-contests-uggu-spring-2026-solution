@@ -1,0 +1,1 @@
+2026-05-17T14:10:33.757749+00:00	INFO	policy_allowed from=api to=tcb_guard op=start_mission

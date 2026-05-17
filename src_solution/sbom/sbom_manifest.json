@@ -1,0 +1,124 @@
+{
+  "_note": "SBOM конкурсного решения: ДВБ не зависит от numpy; numpy отражён только в OTHER.",
+  "timestamp": "2026-05-16T00:00:00Z",
+  "domain_ipc_untrusted_boundary_edges": 2,
+  "domain_ipc_trusted_boundary_edges": 1,
+  "cost_domains_schema_version": 1,
+  "security_cost_domains": {
+    "domains": [
+      {
+        "id": "tcb_safety",
+        "globs": ["safety.py", "security_monitor.py", "policies.py"]
+      },
+      {
+        "id": "tcb_audit",
+        "globs": ["event_log.py"]
+      }
+    ]
+  },
+  "tcb": {
+    "serialNumber": "urn:uuid:33333333-3333-3333-3333-333333333333",
+    "metadata": {
+      "type": "application",
+      "name": "abu-solution-tcb",
+      "version": "1.0.0"
+    },
+    "components": [
+      {
+        "type": "application",
+        "name": "abu-tcb-safety",
+        "version": "1.0.0",
+        "bom_ref": "abu-tcb-safety"
+      },
+      {
+        "type": "application",
+        "name": "abu-tcb-security-monitor",
+        "version": "1.0.0",
+        "bom_ref": "abu-tcb-security-monitor"
+      },
+      {
+        "type": "application",
+        "name": "abu-tcb-event-log",
+        "version": "1.0.0",
+        "bom_ref": "abu-tcb-event-log"
+      }
+    ],
+    "dependencies": [
+      {
+        "ref": "abu-tcb-safety",
+        "dependsOn": []
+      },
+      {
+        "ref": "abu-tcb-security-monitor",
+        "dependsOn": []
+      },
+      {
+        "ref": "abu-tcb-event-log",
+        "dependsOn": []
+      }
+    ]
+  },
+  "other": {
+    "serialNumber": "urn:uuid:44444444-4444-4444-4444-444444444444",
+    "metadata": {
+      "type": "application",
+      "name": "abu-solution-other",
+      "version": "1.0.0"
+    },
+    "components": [
+      {
+        "type": "library",
+        "name": "fastapi",
+        "version": "0.115.0",
+        "bom_ref": "pkg:pypi/fastapi@0.115.0"
+      },
+      {
+        "type": "library",
+        "name": "uvicorn",
+        "version": "0.32.0",
+        "bom_ref": "pkg:pypi/uvicorn@0.32.0"
+      },
+      {
+        "type": "library",
+        "name": "pydantic",
+        "version": "2.10.0",
+        "bom_ref": "pkg:pypi/pydantic@2.10.0"
+      },
+      {
+        "type": "library",
+        "name": "httpx",
+        "version": "0.28.0",
+        "bom_ref": "pkg:pypi/httpx@0.28.0"
+      },
+      {
+        "type": "library",
+        "name": "numpy",
+        "version": "2.0.0",
+        "bom_ref": "pkg:pypi/numpy@2.0.0"
+      }
+    ],
+    "dependencies": [
+      {
+        "ref": "pkg:pypi/fastapi@0.115.0",
+        "dependsOn": []
+      },
+      {
+        "ref": "pkg:pypi/uvicorn@0.32.0",
+        "dependsOn": []
+      },
+      {
+        "ref": "pkg:pypi/pydantic@2.10.0",
+        "dependsOn": []
+      },
+      {
+        "ref": "pkg:pypi/httpx@0.28.0",
+        "dependsOn": []
+      },
+      {
+        "ref": "pkg:pypi/numpy@2.0.0",
+        "dependsOn": []
+      }
+    ]
+  }
+}
+
